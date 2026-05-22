@@ -289,11 +289,16 @@
                 loaderContainer.style.display = 'none';
 
                 if (response.ok) {
-                    const blob = await response.blob();
-                    finalMemeImage.src = URL.createObjectURL(blob);
-                    memeOutputArea.style.display = 'block';
+                    // এপিআই থেকে সরাসরি বেস-৬৪ টেক্সট ডাটা রিসিভ করা হচ্ছে
+                    const data = await response.json();
+                    if (data.image) {
+                        finalMemeImage.src = `data:image/jpeg;base64,${data.image}`;
+                        memeOutputArea.style.display = 'block';
+                    } else {
+                        alert("AI মডেল থেকে ইমেজ ডাটা পাওয়া যায়নি।");
+                    }
                 } else {
-                    alert("Vercel API রেসপন্স করেনি বা মডেলটি মাত্র স্লিপ থেকে জাগছে। দয়া করে ১০ সেকেন্ড পর আবার ট্রাই করুন!");
+                    alert("সার্ভার রেসপন্স করেনি। দয়া করে ১০ সেকেন্ড পর আবার ট্রাই করুন!");
                 }
             } catch (err) {
                 loaderContainer.style.display = 'none';
