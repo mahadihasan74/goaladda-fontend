@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoalAdda ⚽ | AI Cartoon Factory</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ডিজাইন সিস্টেম ও কালার থিম --- */
+        :root {
+            --bg-dark: #07090c;
+            --bg-card: #0f131a;
+            --pitch-green: #1f883d;
+            --neon-green: #3fb950;
+            --accent-gold: #f1e05a;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --font-family: 'Hind Siliguri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- গ্লোবাল রিসেট --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 5rem;
+        }
+
+        /* --- কন্টেইনার ও হেডার --- */
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 1rem 2.5rem 1rem;
+            background: radial-gradient(circle at center, rgba(31, 136, 61, 0.25) 0%, transparent 70%);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        header h1 span {
+            color: var(--neon-green);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* --- মেইন ফর্ম ও বক্স --- */
+        .meme-box {
+            background-color: var(--bg-card);
+            border: 1px solid #30363d;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 1.2rem;
+            background-color: var(--bg-dark);
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 0 3px rgba(46, 164, 79, 0.4);
+        }
+
+        /* --- বাটন স্টাইল --- */
+        .btn-cook {
+            width: 100%;
+            background: linear-gradient(135deg, var(--pitch-green), var(--neon-green));
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            box-shadow: 0 6px 20px rgba(46, 164, 79, 0.4);
+            margin-bottom: 3rem;
+        }
+
+        .btn-cook:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(46, 164, 79, 0.6);
+        }
+
+        /* --- আউটপুট এরিয়া ও ডিসপ্লে --- */
+        #memeOutputArea {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .download-panel {
+            background-color: rgba(22, 27, 34, 0.6);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #30363d;
+        }
+
+        .output-title {
+            font-size: 1rem;
+            letter-spacing: 1.2px;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--neon-green);
+        }
+
+        #finalMemeImage {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 3px solid #30363d;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            background-color: #07090c;
+        }
+
+        .btn-download {
+            background-color: transparent;
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .btn-download:hover {
+            background-color: var(--accent-gold);
+            color: #000;
+        }
+
+        /* লোডার অ্যানিমেশন */
+        .loader-container {
+            display: none;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--neon-green);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem auto;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- রেসপন্সিভ (মোবাইল ফ্রেন্ডলি) --- */
+        @media (max-width: 480px) {
+            header h1 { font-size: 2.5rem; }
+            .meme-box { padding: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Goal<span>Adda</span> ⚽</h1>
+        <p>AI Cartoon Factory — সম্পূর্ণ সেফ এবং রেসপন্সিভ ট্রল ইঞ্জিন! 🛡️⚡</p>
+    </header>
+
+    <main class="container">
+        <div class="meme-box">
+            
+            <div class="form-group">
+                <label for="memeText">Funny Footballer Situation / Description 🗣️😂</label>
+                <input type="text" id="memeText" placeholder="যেমন: আর্জেন্টিনা হারার পর সিয়াম এর মুখখানা 😭⚽">
+            </div>
+            
+            <div class="form-group">
+                <label for="cartoonStyle">Choose Cartoon Style 🎨</label>
+                <select id="cartoonStyle">
+                    <option value="funny caricature cartoon, stylized comic book illustration, sports meme theme">Classic Caricature Cartoon</option>
+                    <option value="3d pixar disney style animation, cute funny character, bright vibrant lighting">3D Pixar Cartoon</option>
+                    <option value="funny anime meme face, chibi manga style, expressive eyes">Anime Meme Style</option>
+                </select>
+            </div>
+            
+            <button class="btn-cook" onclick="cookMemeWithVercelAPI()">
+                Generate AI Cartoon ⚡🎬
+            </button>
+
+            <div class="loader-container" id="aiLoaderContainer">
+                <div class="loader"></div>
+                <p style="color: var(--accent-gold); font-weight: 600;">AI আপনার কার্টুনটি তৈরি করছে... 🖌️</p>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">(মডেল প্রথমবার লোড হতে ১০-১৫ সেকেন্ড সময় নিতে পারে)</p>
+            </div>
+
+            <div id="memeOutputArea">
+                <div class="download-panel">
+                    <div class="output-title">✅ DEPLOYED AI MEME CARTOON</div>
+                    
+                    <img id="finalMemeImage" alt="AI Generated Cartoon">
+                    
+                    <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.8rem;">আপনার কাস্টম মেমে কার্টুনটি রেডি! সরাসরি ডাউনলোড করতে নিচের বাটনে চাপুন।</p>
+                    
+                    <button class="btn-download" onclick="downloadMemeImage()">Download Image 💾</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        async function cookMemeWithVercelAPI() {
+            const textInput = document.getElementById('memeText').value.trim();
+            const styleInput = document.getElementById('cartoonStyle').value;
+            
+            const loaderContainer = document.getElementById('aiLoaderContainer');
+            const finalMemeImage = document.getElementById('finalMemeImage');
+            const memeOutputArea = document.getElementById('memeOutputArea');
+
+            if (!textInput) {
+                alert("দয়া করে আগে মজার ডেসক্রিপশনটি লিখুন! 😂🍿");
+                return;
+            }
+
+            loaderContainer.style.display = 'block';
+            memeOutputArea.style.display = 'none';
+
+            // আপনার Vercel API লিংক
+            const VERCEL_API_URL = "https://goaladda-backend.vercel.app/api/meme"; 
+
+            const complexPrompt = `A hilarious highly exaggerated funny football cartoon illustration depicting: ${textInput}, rich funny facial expression, vivid comic colors. Style: ${styleInput}`;
+
+            try {
+                const response = await fetch(VERCEL_API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ prompt: complexPrompt })
+                });
+
+                loaderContainer.style.display = 'none';
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    finalMemeImage.src = URL.createObjectURL(blob);
+                    memeOutputArea.style.display = 'block';
+                } else {
+                    alert("Vercel API রেসপন্স করেনি বা মডেলটি মাত্র স্লিপ থেকে জাগছে। দয়া করে ১০ সেকেন্ড পর আবার ট্রাই করুন!");
+                }
+            } catch (err) {
+                loaderContainer.style.display = 'none';
+                alert("নেটওয়ার্ক কানেকশন ফেইলড! আপনার ইন্টারনেট বা এপিআই লিংক চেক করুন।");
+                console.error(err);
+            }
+        }
+
+        function downloadMemeImage() {
+            const finalMemeImage = document.getElementById('finalMemeImage');
+            if (!finalMemeImage.src) return;
+            
+            const link = document.createElement('a');
+            link.href = finalMemeImage.src;
+            link.download = 'goaladda_ai_cartoon.png';
+            link.click();
+        }
+    </script>
+</body>
+</html>
